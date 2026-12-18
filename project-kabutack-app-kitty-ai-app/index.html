@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6c6d2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>PROJECT KABUTACK · MY FUTURE LIFE LAB</title>
+<style>
+:root{
+ --paper:#fff9f7;--cream:#fff2ed;--pink:#f5cbd3;--pink2:#fbe1e5;--rose:#d77d8d;
+ --red:#c94b55;--red2:#f2a0a5;--ink:#282326;--muted:#8e7779;--line:#efd9d7;
+ --soft:#fffdfb;--shadow:0 10px 30px rgba(115,54,62,.08);--radius:20px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 8% 0%,#fce6e5 0,transparent 28%),linear-gradient(180deg,#fff9f6,#fff5f3 70%,#fffaf8);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:0 auto;padding-bottom:100px}
+.hero{margin:14px 14px 0;border:1px solid #f0d1d0;border-radius:26px;overflow:hidden;background:linear-gradient(112deg,#f8d9db 0%,#fce9e7 54%,#f6cbd2 100%);box-shadow:var(--shadow);position:relative}
+.hero:after{content:"♥  ✦  ♥";position:absolute;right:22px;top:20px;color:#c96b79;opacity:.45;letter-spacing:10px;font-size:15px}
+.hero-inner{display:grid;grid-template-columns:1fr 190px;gap:12px;align-items:center;padding:20px 20px 16px}
+.brandline{font-size:10px;font-weight:950;letter-spacing:2px;color:#a94c59}
+.brandline span{color:var(--ink)}
+.hero h1{font-size:clamp(23px,4vw,36px);line-height:1.08;margin:9px 0 7px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.subtitle{font-size:10px;letter-spacing:1.5px;color:#8f6268;font-weight:800}
+.hero-note{font-size:11px;line-height:1.7;color:#76575b;max-width:510px;margin:12px 0 0}
+.hero-photo{width:100%;height:190px;object-fit:cover;object-position:center 43%;border-radius:19px;border:4px solid #fff9f7;box-shadow:0 8px 18px #9b5c5b22}
+.hero-bottom{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 17px}
+.pill{font-size:9px;font-weight:900;letter-spacing:.6px;padding:7px 10px;border-radius:30px;background:#fff9f5b8;color:#99525d;border:1px solid #fff}
+.pill.dark{background:var(--ink);color:#fff}
+main{padding:17px 14px}
+.page{display:none}.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:5px 2px 14px}
+.kicker{font-size:9px;letter-spacing:1.7px;color:var(--red);font-weight:950}
+.section-head h2{font-size:21px;margin:4px 0 0;letter-spacing:-.5px}
+.section-head p{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.date-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:10px;color:#9a5b63;font-weight:900;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.card{background:#fffdfb;border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);margin-bottom:12px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.card-head h3{font-size:13px;margin:0}.card-head small{font-size:9px;color:var(--muted)}
+.card-label{font-size:9px;letter-spacing:1.3px;color:var(--red);font-weight:950}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.target{background:linear-gradient(145deg,#fff7f3,#fbe7e7);border:1px solid #f1d7d5;border-radius:15px;padding:12px 10px;min-height:95px}
+.target .symbol{font-size:17px}.target b{display:block;font-size:12px;margin:6px 0 3px}.target strong{font-size:18px;color:var(--red)}
+.target small{display:block;font-size:9px;color:var(--muted);line-height:1.4;margin-top:3px}
+.progress-line{height:7px;background:#f4e5e2;border-radius:10px;overflow:hidden;margin:9px 0}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9a4aa,#c84e5b);border-radius:10px}
+.metric-row{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted)}
+.metric-row b{color:var(--ink)}
+.task-list{display:grid;gap:8px}
+.task{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;border:1px solid #f1e2df;border-radius:13px;padding:10px;background:#fff}
+.task.done{background:#fff9f7;opacity:.72}
+.check{width:21px;height:21px;border:1.5px solid #d78a94;background:#fff;border-radius:7px;color:#fff;padding:0;font-size:12px}
+.task.done .check{background:var(--red);border-color:var(--red)}
+.task-title{font-size:11px;font-weight:900}.task.done .task-title{text-decoration:line-through;color:#987f81}
+.task-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:9px;color:var(--muted)}
+.tag{padding:3px 6px;border-radius:5px;background:#fff0ef;color:#a95862;font-weight:800}
+.task-actions{display:flex;gap:4px}.mini{border:0;background:#fff0ef;color:#a65a62;border-radius:8px;padding:6px 7px;font-size:9px;font-weight:900}
+.primary{border:0;background:var(--ink);color:white;border-radius:10px;padding:9px 12px;font-size:10px;font-weight:900}
+.secondary{border:1px solid var(--line);background:#fff7f4;color:#9c555f;border-radius:10px;padding:8px 10px;font-size:10px;font-weight:900}
+.wide{width:100%}
+.day-preview{display:grid;grid-template-columns:1fr;gap:8px}
+.preview-day{border:1px solid #efd9d7;border-radius:15px;background:linear-gradient(120deg,#fff,#fff5f2);padding:12px}
+.preview-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.preview-top b{font-size:11px}.preview-top span{font-size:9px;color:#a55b65;background:#fbe7e6;padding:5px 8px;border-radius:20px}
+.preview-task{font-size:10px;color:#725e60;padding:5px 0;border-top:1px solid #f5e8e5;display:flex;gap:8px}
+.preview-task time{color:#b75f69;font-weight:900;min-width:38px}
+.preview-empty{font-size:10px;color:#ad9897;padding:6px 0}
+.timer{background:linear-gradient(135deg,#282326,#514047);color:#fff;border-radius:18px;padding:15px}
+.timer .card-head{margin-bottom:5px}.timer .card-head h3{color:#fff}.timer .card-head small{color:#f0c8ca}
+.clock{font-size:35px;font-weight:950;letter-spacing:2px;text-align:center;margin:5px}
+.timer p{text-align:center;font-size:9px;color:#f2dadd;margin:0}
+.timer-actions{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.timer-actions button{border:1px solid #ffffff44;background:#ffffff16;color:white;border-radius:9px;padding:7px 11px;font-size:9px;font-weight:900}
+.timer-actions .hot{background:#f4b7bd;color:#37292b;border-color:#f4b7bd}
+.pet-row{display:flex;gap:12px;align-items:center}
+.pet-thumb{width:74px;height:74px;object-fit:cover;object-position:center 40%;border-radius:17px;border:3px solid white;box-shadow:0 5px 15px #9b5c5b20}
+.pet-row b{font-size:12px}.pet-row p{font-size:10px;line-height:1.6;color:var(--muted);margin:5px 0}
+.goal{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f2e5e2}
+.goal:first-of-type{border-top:0}.goal-icon{width:31px;height:31px;display:grid;place-items:center;background:#fbe8e7;border-radius:10px}
+.goal-text{flex:1}.goal-text b{font-size:10px;display:block}.goal-text small{font-size:9px;color:var(--muted)}
+.goal-status{font-size:9px;color:#a65b64;font-weight:900}
+.weekly-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.weekday{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 7px;min-height:130px}
+.weekday.selected{border:2px solid #d9848d;background:#fff6f3}
+.weekday .dow{font-size:9px;color:#a27679;font-weight:900}.weekday .daynum{font-size:18px;font-weight:950;margin:5px 0}
+.weekday .taskcount{font-size:8px;color:var(--muted);margin-bottom:6px}
+.weekday .dot-task{font-size:8px;line-height:1.4;background:#fff0ef;color:#96545c;border-radius:5px;padding:4px;margin:3px 0;overflow:hidden}
+.weekday .dot-task.eng{background:#f2eefa;color:#77628c}.weekday .dot-task.com{background:#f7f0d9;color:#917a38}
+.weekly-detail{margin-top:12px}
+.weekly-mission{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mission{border:1px solid #f0ddda;border-radius:12px;padding:10px;background:#fff}
+.mission b{font-size:10px;display:block}.mission small{font-size:9px;color:var(--muted);line-height:1.5}
+.calendar-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.month-nav{display:flex;gap:6px;align-items:center}.month-nav button{border:1px solid var(--line);background:white;color:#9d5962;border-radius:9px;padding:7px 10px}
+.month-nav b{font-size:13px;min-width:110px;text-align:center}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.calendar-dow{text-align:center;font-size:9px;color:#a48687;padding:5px}
+.calendar-day{min-height:62px;border:1px solid #f0e1df;border-radius:10px;background:white;padding:6px;text-align:left;color:var(--ink)}
+.calendar-day.out{opacity:.35}.calendar-day.today{border-color:#d78a94}.calendar-day.sel{background:#fbe8e8;border:2px solid #ce7883}
+.calendar-day b{font-size:10px}.calendar-day .cal-dots{display:flex;gap:3px;margin-top:8px}
+.cal-dots i{width:5px;height:5px;border-radius:50%;background:#d77d8d;border-radius:50%}.cal-dots i.eng{background:#9d8ab8}.cal-dots i.com{background:#d0ad58}
+.selected-day{margin-top:13px}
+.empty{text-align:center;padding:22px 8px;color:#aa9292;font-size:10px;line-height:1.7}
+.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:10px;color:#8e6e72;font-weight:900}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fffaf8;color:var(--ink);border-radius:10px;padding:10px;font-size:11px;outline:none}
+.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modalbg{position:fixed;inset:0;background:#251c1dbb;display:none;align-items:flex-end;justify-content:center;padding:10px;z-index:20}
+.modalbg.show{display:flex}.modal{width:min(100%,520px);max-height:88vh;overflow:auto;background:#fff9f7;border-radius:22px;padding:18px;box-shadow:0 20px 60px #21191a55}
+.modal h3{margin:0 0 10px;font-size:16px}.modal-actions{display:flex;gap:8px;margin-top:12px}.modal-actions button{flex:1}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fffaf8f2;backdrop-filter:blur(16px);border-top:1px solid #eedbd8;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:transparent;color:#a58d8e;font-size:9px;font-weight:900;padding:4px}
+.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--red)}
+.toast{position:fixed;z-index:30;top:15px;left:50%;transform:translate(-50%,-10px);background:#292326;color:white;border-radius:25px;padding:9px 14px;font-size:10px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.small-note{font-size:9px;color:var(--muted);line-height:1.6}
+@media(max-width:700px){
+ .hero-inner{grid-template-columns:1fr 118px;padding:16px}.hero-photo{height:142px}
+ .hero-note{font-size:10px}.grid{grid-template-columns:1fr}
+ .weekly-grid{gap:3px}.weekday{padding:7px 4px;min-height:110px}.weekday .dot-task{font-size:7px}
+ .calendar-day{min-height:48px;padding:4px}.calendar-day b{font-size:9px}
+}
+@media(max-width:420px){
+ .hero-inner{grid-template-columns:1fr 100px;gap:8px}.hero-photo{height:128px}.hero h1{font-size:23px}
+ .targets{gap:5px}.target{padding:9px 7px}.target b{font-size:10px}.target strong{font-size:16px}
+ .weekly-grid{gap:2px}.weekday{min-height:94px;padding:5px 3px}.weekday .daynum{font-size:15px}
+ .weekday .taskcount{font-size:7px}.weekday .dot-task{padding:3px 2px}
+ .formgrid{grid-template-columns:1fr}
+}
+@media(min-width:850px){
+ main{padding:20px 18px}.hero{margin:18px 18px 0}.hero-inner{padding:25px 28px}.hero-photo{height:210px;width:170px}
+ .nav{max-width:560px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-radius:18px;bottom:12px}
+}
+</style>
+<style>
+.nav{grid-template-columns:repeat(6,1fr);max-width:760px}.nav button{font-size:9px;min-width:0}.nav button span{font-size:17px}.task-actions{flex-wrap:wrap;justify-content:flex-end}.calendar-top select{min-width:88px}.hero-photo,.pet-thumb{object-fit:cover;object-position:center 43%}@media(max-width:420px){.nav{padding-left:3px;padding-right:3px}.nav button{font-size:8px;padding:3px 0}.nav button span{font-size:15px}.task{grid-template-columns:24px minmax(0,1fr)}.task-actions{grid-column:2;justify-content:flex-start}.calendar-top{flex-wrap:wrap}}
+</style></head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="brandline">PROJECT <span>KABUTACK</span> 🤖</div>
+   <h1>MY FUTURE<br><em>LIFE LAB.</em></h1>
+   <div class="subtitle">RED HEART · PINK ENERGY · BLACK ATTITUDE</div>
+   <p class="hero-note">把学习变成行动，把行动变成作品。<br>Build your skills. Create your options.</p>
+  </div>
+  <img class="hero-photo" src="kitty-study.jpg" alt="戴粉色眼镜、抱着电脑学习的 Kitty 毛绒玩偶">
+ </div>
+ <div class="hero-bottom">
+  <span class="pill dark">90 MIN · MARKETING</span><span class="pill">90 MIN · ENGLISH</span><span class="pill">30 MIN · COMEDY</span><span class="pill">7 DAYS · WEEKLY MISSION</span>
+ </div>
+</header>
+<main>
+<section class="page active" id="todayPage">
+ <div class="section-head"><div><div class="kicker">01 / DAILY CONTROL</div><h2>Today, make it count.</h2><p id="todayLabel">今天的计划与进度</p></div><div class="date-chip" id="todayDate"></div></div>
+ <div class="targets">
+  <div class="target"><div class="symbol">♥</div><b>Marketing</b><strong>90<span style="font-size:10px"> min</span></strong><small>职业核心 · Portfolio</small></div>
+  <div class="target"><div class="symbol">✦</div><b>English</b><strong>90<span style="font-size:10px"> min</span></strong><small>海外发展 · Communication</small></div>
+  <div class="target"><div class="symbol">☻</div><b>Comedy</b><strong>30<span style="font-size:10px"> min</span></strong><small>兴趣探索 · 3–4 times/week</small></div>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div>
+   <div class="card">
+    <div class="card-head"><h3>Today's Mission / 今日任务</h3><button class="primary" id="addToday">＋ 添加任务</button></div>
+    <div class="metric-row"><span>今日完成进度</span><b id="todayProgressText">0 / 0</b></div><div class="progress-line"><i id="todayProgress"></i></div>
+    <div class="task-list" id="todayTasks"></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h3>Coming Up / 接下来的安排</h3><small>日期分开展示，不混排</small></div>
+    <div class="day-preview" id="comingDays"></div>
+   </div>
+  </div>
+  <div>
+   <div class="timer">
+    <div class="card-head"><h3>FOCUS TIMER</h3><small>专注计时</small></div>
+    <div class="clock" id="clock">00:00:00</div><p id="timerLabel">先选择一项今日任务，再开始计时。</p>
+    <div class="timer-actions"><button id="timerStart" class="hot">开始</button><button id="timerPause">暂停</button><button id="timerFinish">结束并保存</button></div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="card-head"><h3>MY STUDY PARTNER</h3><small>keep going ♡</small></div>
+    <div class="pet-row"><img class="pet-thumb" src="kitty-study.jpg" alt="Kitty"><div><b>Kitty is with you.</b><p id="petLine">今天也不用一步登天。认真完成一件事，就已经在靠近想要的生活。</p></div></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h3>3-MONTH OUTPUTS</h3><small>三个月成果目标</small></div>
+    <div class="goal"><div class="goal-icon">♥</div><div class="goal-text"><b>Marketing Portfolio</b><small>品牌分析 · 广告创意 · IMC 策划</small></div><span class="goal-status" id="portfolioStatus">0/3</span></div>
+    <div class="goal"><div class="goal-icon">✦</div><div class="goal-text"><b>English for Work</b><small>项目介绍 · Campaign 策略 · 面试表达</small></div><span class="goal-status">练习中</span></div>
+    <div class="goal"><div class="goal-icon">☻</div><div class="goal-text"><b>Comedy Knowledge Base</b><small>类型 · 人物 · 作品 · 创作逻辑</small></div><span class="goal-status">积累中</span></div>
+    <button class="secondary wide" style="margin-top:8px" id="editOutputs">编辑成果进度</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="tomorrowPage">
+ <div class="section-head"><div><div class="kicker">02 / NEXT DAY</div><h2>Tomorrow's Plan.</h2><p>提前安排，让明天开始得更从容。</p></div><div class="date-chip" id="tomorrowDate"></div></div>
+ <div class="card"><div class="card-head"><h3>Tomorrow Mission / 明日任务</h3><button class="primary" id="addTomorrow">＋ 添加任务</button></div><div class="metric-row"><span>明日目标时长：3.5–4 小时（不含休息）</span><b id="tomorrowCount">0 项</b></div><div class="task-list" id="tomorrowTasks"></div></div>
+ <div class="card"><div class="card-head"><h3>Tomorrow's rhythm</h3><small>建议节奏，可自由调整</small></div>
+  <div class="goal"><div class="goal-icon">♥</div><div class="goal-text"><b>Marketing Academy · 90 min</b><small>作品集 / 品牌传播 / Campaign Planning</small></div></div>
+  <div class="goal"><div class="goal-icon">✦</div><div class="goal-text"><b>English Mission · 90 min</b><small>Listening / Speaking / Workplace English</small></div></div>
+  <div class="goal"><div class="goal-icon">☻</div><div class="goal-text"><b>Comedy Laboratory · 30 min</b><small>每周 3–4 次，可按精力安排</small></div></div>
+  <p class="small-note">以上是目标结构，不是强制打卡。你可以删除、调整时间，或把 Comedy 安排在其他日期。</p>
+ </div>
+</section>
+
+<section class="page" id="weekPage">
+ <div class="section-head"><div><div class="kicker">03 / WEEKLY MISSION</div><h2>One week. Real output.</h2><p>每周必须留下成果，而不是只看课程、收藏资料。</p></div><div class="date-chip" id="weekRange"></div></div>
+ <div class="card"><div class="card-head"><h3>Weekly Schedule / 周计划</h3><button class="primary" id="addWeek">＋ 添加任务</button></div><div class="weekly-grid" id="weekGrid"></div><div class="weekly-detail" id="weekDetail"></div></div>
+ <div class="card"><div class="card-head"><h3>Marketing Weekly Mission</h3><small>本周必须交付的东西</small></div><div class="weekly-mission">
+  <div class="mission"><b>MON · Brand Analysis</b><small>完成一个品牌分析：定位、受众、传播策略。</small></div>
+  <div class="mission"><b>TUE · Consumer Persona</b><small>完成一个消费者画像：需求、痛点、媒介习惯。</small></div>
+  <div class="mission"><b>WED · Ad Ideas</b><small>提出三个广告创意，并说明核心洞察。</small></div>
+  <div class="mission"><b>THU · Social Content</b><small>完成一周社交媒体内容规划。</small></div>
+  <div class="mission"><b>FRI · Campaign Brief</b><small>完成一个 Campaign Brief：目标、信息、渠道、评估。</small></div>
+  <div class="mission"><b>SAT · Portfolio</b><small>整理本周成果，更新求职作品集。</small></div>
+  <div class="mission"><b>SUN · Review</b><small>复盘本周，记录问题与下周改进方向。</small></div>
+ </div></div>
+</section>
+
+<section class="page" id="learningPage">
+ <div class="section-head"><div><div class="kicker">03 / LEARNING STUDIO</div><h2>Learning Center</h2><p>把输入变成笔记、练习与可展示的成果。</p></div></div>
+ <div class="card"><div class="card-head"><h3>新增学习记录</h3></div><form id="learnForm" class="formgrid"><div class="field"><label>模块</label><select name="area"><option>Marketing</option><option>English</option><option>Comedy</option></select></div><div class="field"><label>分类</label><select name="topic" id="learnTopic"></select></div><div class="field"><label>主题 / 标题</label><input name="title" required placeholder="记录一个主题"></div><div class="field"><label>日期</label><input name="date" type="date" required></div><div class="field"><label>时长（分钟）</label><input name="minutes" type="number" min="0" value="30"></div><div class="field" style="grid-column:1/-1"><label>笔记、资料链接、理解或实践成果</label><textarea name="body"></textarea></div><button class="primary">保存学习记录</button></form></div>
+ <div class="grid"><div class="card"><h3>Marketing Academy</h3><div id="moduleMarketing"></div><h3>Portfolio 案例</h3><div id="portfolioList"></div></div><div class="card"><h3>English Mission</h3><div id="moduleEnglish"></div><h3>Comedy Laboratory</h3><div id="moduleComedy"></div></div></div><div class="card"><h3>学习日志</h3><div id="learningList"></div></div>
+</section>
+<section class="page" id="statisticsPage"><div class="section-head"><div><div class="kicker">04 / YOUR GROWTH</div><h2>Statistics</h2><p>只根据你的实际学习记录计算。</p></div><button class="secondary" id="backupExport">导出备份</button></div><div id="statsCards" class="targets"></div><div class="card"><h3>每日学习时间（近14日）</h3><div id="dailyTrend" class="weekly-grid"></div></div><div class="card"><h3>每周学习时间（近8周）</h3><div id="weeklyTrend" class="weekly-grid"></div></div><div class="card"><h3>科目时间分布</h3><div id="subjectDistribution" class="weekly-grid"></div></div><div class="card"><h3>每周目标完成情况</h3><div id="weeklyGoals" class="weekly-grid"></div></div><div class="card"><h3>近七日明细</h3><div id="statsChart" class="weekly-grid"></div></div><div class="card"><h3>数据管理</h3><button class="secondary" id="csvExport">导出 CSV</button> <label class="secondary">导入 JSON<input id="backupImport" type="file" accept="application/json" hidden></label><button class="secondary" id="clearData">清空所有数据</button></div></section>
+<section class="page" id="calendarPage">
+ <div class="section-head"><div><div class="kicker">04 / LONG VIEW</div><h2>Calendar & Planning.</h2><p>月度总览 · 选择日期 · 管理每一天。</p></div></div>
+ <div class="card">
+  <div class="calendar-top"><select id="calendarView" class="secondary"><option value="month">月视图</option><option value="week">周视图</option><option value="day">日视图</option></select><div class="month-nav"><button id="prevMonth">‹</button><b id="monthLabel"></b><button id="nextMonth">›</button></div><button class="primary" id="addCalendar">＋ 添加任务</button></div>
+  <div class="calendar-grid" id="calendarGrid"></div><div id="calendarAgenda"></div>
+  <div class="selected-day"><div class="card-head"><h3 id="selectedDateTitle">Selected day</h3><small id="selectedCount"></small></div><div class="task-list" id="selectedTasks"></div></div>
+ </div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="todayPage"><span>♥</span>Today</button>
+ <button data-page="tomorrowPage"><span>✦</span>Tomorrow</button>
+ <button data-page="weekPage"><span>▦</span>Weekly</button>
+ <button data-page="calendarPage"><span>◷</span>Calendar</button>
+ <button data-page="learningPage"><span>✎</span>Learning</button>
+ <button data-page="statisticsPage"><span>♡</span>Stats</button>
+</nav>
+</div>
+<div class="modalbg" id="modalBg"><div class="modal"><h3 id="modalTitle">添加任务</h3><form id="taskForm">
+ <div class="field"><label>任务名称</label><input name="title" required placeholder="例如：完成一个品牌分析"></div>
+ <div class="formgrid">
+  <div class="field"><label>日期</label><input type="date" name="date" required></div>
+  <div class="field"><label>学习模块</label><select name="category"><option>Marketing</option><option>English</option><option>Comedy</option><option>Review</option><option>Personal</option></select></div>
+  <div class="field"><label>开始时间</label><input type="time" name="start" value="09:00"></div>
+  <div class="field"><label>结束时间</label><input type="time" name="end" value="10:30"></div>
+  <div class="field"><label>目标时长（分钟）</label><input type="number" name="duration" min="0" value="90"></div>
+  <div class="field"><label>优先级</label><select name="priority"><option>普通</option><option>高</option><option>低</option></select></div><div class="field"><label>状态</label><select name="status"><option>Not Started</option><option>In Progress</option><option>Completed</option><option>Skipped</option></select></div><div class="field"><label>实际时长（分钟）</label><input name="actual" type="number" min="0" value="0"></div><div class="field"><label>任务类型</label><select name="kind"><option>学习</option><option>输出成果</option><option>复盘</option><option>观看与分析</option><option>练习</option></select></div>
+ </div>
+ <div class="field"><label>具体内容 / 备注</label><textarea name="note" placeholder="今天要完成什么？产出什么？"></textarea></div>
+ <div class="modal-actions"><button type="button" class="secondary" id="deleteTask" style="display:none">删除任务</button><button type="button" class="secondary" id="cancelModal">取消</button><button class="primary" type="submit">保存任务</button></div>
+</form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{let d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>{let d=parse(s);return `${d.getMonth()+1}月${d.getDate()}日 周${'日一二三四五六'[d.getDay()]}`};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const todayISO=iso(today), tomorrowISO=addDays(todayISO,1), afterISO=addDays(todayISO,2);
+const categoryClass=c=>c==='English'?'eng':c==='Comedy'?'com':'';
+let selectedDate=todayISO, planDate=tomorrowISO, monthCursor=new Date(today.getFullYear(),today.getMonth(),1), editingId=null, timerId=null, timerStart=null, timerElapsed=0, timerInterval=null;
+let state;
+try{state=JSON.parse(localStorage.getItem('kabutack-v1')||'null')}catch(e){state=null}
+if(!state){
+ state={tasks:[],outputs:{brand:false,creative:false,imc:false},timer:{taskId:null,elapsed:0},notes:{},learning:[],portfolio:[{title:'Brand Analysis',body:''},{title:'Advertising Creative',body:''},{title:'IMC Campaign',body:''},],weeklyReview:{}};
+ const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
+ const themes=['Brand Analysis','Consumer Persona','Three Ad Ideas','Social Content Plan','Campaign Brief','Portfolio Update','Weekly Review'];
+ const kinds=['输出成果','输出成果','输出成果','输出成果','输出成果','复盘','复盘'];
+ const cats=['Marketing','Marketing','Marketing','Marketing','Marketing','Marketing','Review'];
+ const comDays=[1,3,5];
+ for(let i=0;i<14;i++){
+  const d=new Date(monday);d.setDate(monday.getDate()+i);const date=iso(d),weekday=d.getDay();
+  const theme=themes[(weekday+6)%7];
+  state.tasks.push({id:uid(),date,category:'Marketing',title:theme,kind:kinds[(weekday+6)%7],start:'09:00',end:'10:30',duration:90,note:'本次学习必须留下一个可展示的具体成果。',done:false,seconds:0});
+  state.tasks.push({id:uid(),date,category:'English',title:'English Mission · Listening & Speaking',kind:'练习',start:'14:00',end:'15:30',duration:90,note:'听力输入 + 口语复述 + 职场表达。',done:false,seconds:0});
+  if(comDays.includes(weekday))state.tasks.push({id:uid(),date,category:'Comedy',title:'Comedy Laboratory · Watch & Analyze',kind:'观看与分析',start:'19:00',end:'19:30',duration:30,note:'记录喜剧类型、节奏、人物设定或笑点逻辑。',done:false,seconds:0});
+ }
+}
+function save(){localStorage.setItem('kabutack-v1',JSON.stringify(state))}
+state.learning ||= []; state.portfolio ||= [{title:'Brand Analysis',body:''},{title:'Advertising Creative',body:''},{title:'IMC Campaign',body:''}];
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tasksOn(date){return state.tasks.filter(t=>t.date===date).sort((a,b)=>(a.start||'').localeCompare(b.start||''))}
+function taskMarkup(t){return `<div class="task ${t.done?'done':''}"><button class="check" data-check="${t.id}">${t.done?'✓':''}</button><div><div class="task-title">${esc(t.title)}</div><div class="task-meta"><span class="tag">${esc(t.category)}</span><span>${esc(t.start)}–${esc(t.end)}</span><span>${t.duration||0} min</span><span>${esc(t.kind||'学习')}</span></div>${t.note?`<div class="small-note">${esc(t.note)}</div>`:''}</div><div class="task-actions"><button class="mini" data-edit="${t.id}">编辑</button><button class="mini" data-copy="${t.id}">复制</button><button class="mini" data-postpone="${t.id}">延期</button></div></div>`}
+function renderToday(){
+ $('#todayDate').textContent=fmt(todayISO);$('#todayLabel').textContent=`${today.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'})} · 把注意力放在今天能完成的事`;
+ const ts=tasksOn(todayISO),done=ts.filter(t=>t.done).length;
+ $('#todayProgressText').textContent=`${done} / ${ts.length}`;$('#todayProgress').style.width=(ts.length?done/ts.length*100:0)+'%';
+ $('#todayTasks').innerHTML=ts.length?ts.map(taskMarkup).join():'<div class="empty">今天还没有安排。点击「添加任务」，把想做的事放进计划里。</div>';
+ $('#comingDays').innerHTML=[tomorrowISO,afterISO].map((d,i)=>{let ts=tasksOn(d);return `<div class="preview-day"><div class="preview-top"><b>${i===0?'明天':'后天'} · ${fmt(d)}</b><span>${ts.filter(t=>t.done).length}/${ts.length} 完成</span></div>${ts.length?ts.map(t=>`<div class="preview-task"><time>${esc(t.start)}</time><span>${esc(t.title)}</span></div>`).join(''):'<div class="preview-empty">还没有安排 · 给这一天留一点空间</div>'}<button class="secondary" style="margin-top:7px" data-open-day="${d}">管理这一天</button></div>`}).join('');
+ const completed=state.outputs.brand+state.outputs.creative+state.outputs.imc;
+ $('#portfolioStatus').textContent=`${completed}/3`;
+}
+function renderTomorrow(){
+ $('#tomorrowDate').textContent=fmt(planDate);let ts=tasksOn(planDate);$('#tomorrowPage .section-head h2').textContent=planDate===tomorrowISO?'Tomorrow\'s Plan.':(planDate===afterISO?'Day After Tomorrow.':'Upcoming Plan.');$('#tomorrowPage .section-head p').textContent=planDate===tomorrowISO?'提前安排，让明天开始得更从容。':'单独管理这一天的计划，不与其他日期混在一起。';
+ $('#tomorrowCount').textContent=ts.length+' 项';$('#tomorrowTasks').innerHTML=ts.length?ts.map(taskMarkup).join():'<div class="empty">明天还没有安排，点击右上角添加任务。</div>';
+}
+function startOfWeek(s){let d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function renderWeek(){
+ const mon=startOfWeek(todayISO),days=Array.from({length:7},(_,i)=>{let d=new Date(mon);d.setDate(mon.getDate()+i);return iso(d)});
+ $('#weekRange').textContent=`${fmt(days[0])} — ${fmt(days[6])}`;
+ $('#weekGrid').innerHTML=days.map((d,i)=>{let ts=tasksOn(d);return `<button class="weekday ${d===selectedDate?'selected':''}" data-week-day="${d}"><div class="dow">${['MON','TUE','WED','THU','FRI','SAT','SUN'][i]}</div><div class="daynum">${parse(d).getDate()}</div><div class="taskcount">${ts.length} 项 · ${ts.filter(t=>t.done).length} 完成</div>${ts.slice(0,3).map(t=>`<div class="dot-task ${categoryClass(t.category)}">${esc(t.category)} · ${esc(t.title)}</div>`).join('')}</button>`}).join('');
+ let ts=tasksOn(selectedDate);
+ $('#weekDetail').innerHTML=`<div class="card-head"><h3>${fmt(selectedDate)} · 当日安排</h3><button class="secondary" data-add-date="${selectedDate}">＋ 添加</button></div><div class="task-list">${ts.length?ts.map(taskMarkup).join():'<div class="empty">这一天还没有任务。</div>'}</div>`;
+}
+function renderCalendar(){
+ const view=$('#calendarView')?.value||'month';
+ const y=monthCursor.getFullYear(),m=monthCursor.getMonth();$('#monthLabel').textContent=`${y}年 ${m+1}月`;
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ const cells=[];for(let i=0;i<offset;i++){let d=new Date(y,m,1-offset+i);cells.push({date:iso(d),out:true})}
+ for(let n=1;n<=days;n++)cells.push({date:iso(new Date(y,m,n)),out:false});
+ while(cells.length%7) {let d=new Date(y,m+1,1+(cells.length-(offset+days)));cells.push({date:iso(d),out:true})}
+ $('#calendarGrid').style.display=view==='month'?'grid':'none';$('#calendarAgenda').innerHTML=view==='month'?'':(view==='day'?`<div class="card"><h3>${fmt(selectedDate)} · 日计划</h3>${tasksOn(selectedDate).map(taskMarkup).join('')||'<div class="empty">暂无任务</div>'}<button class="primary" data-add-date="${selectedDate}">＋ 添加任务</button></div>`:`<div class="card"><h3>周计划 · ${fmt(iso(startOfWeek(selectedDate)))} 起</h3>${Array.from({length:7},(_,i)=>{let d=new Date(startOfWeek(selectedDate));d.setDate(d.getDate()+i);let ds=iso(d);return `<div class="preview-day"><div class="preview-top"><b>${fmt(ds)}</b><button class="secondary" data-add-date="${ds}">＋添加</button></div>${tasksOn(ds).map(taskMarkup).join('')||'<div class="empty">暂无任务</div>'}</div>`}).join('')}</div>`);
+ $('#calendarGrid').innerHTML=['一','二','三','四','五','六','日'].map(x=>`<div class="calendar-dow">${x}</div>`).join('')+cells.map(c=>{let ts=tasksOn(c.date);return `<button class="calendar-day ${c.out?'out':''} ${c.date===todayISO?'today':''} ${c.date===selectedDate?'sel':''}" data-cal-day="${c.date}"><b>${parse(c.date).getDate()}</b><div class="cal-dots">${ts.slice(0,5).map(t=>`<i class="${categoryClass(t.category)}"></i>`).join('')}</div></button>`}).join('');
+ $('#selectedDateTitle').textContent=fmt(selectedDate);let ts=tasksOn(selectedDate);$('#selectedCount').textContent=ts.length+' 项任务';
+ $('#selectedTasks').innerHTML=ts.length?ts.map(taskMarkup).join():'<div class="empty">这一天暂无任务，点击「添加任务」开始安排。</div>';
+}
+function renderTimer(){
+ let total=timerElapsed+(timerStart?Math.floor((Date.now()-timerStart)/1000):0);
+ const h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;
+ $('#clock').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+ const t=state.tasks.find(x=>x.id===timerId);$('#timerLabel').textContent=t?(timerStart?'正在专注：':'已选择：')+t.title:'先在今日任务中选择一项，再开始计时。';
+}
+function renderLearning(){ $('#learningList').innerHTML=(state.learning||[]).slice().reverse().map(x=>`<div class="task"><div>♡</div><div><b>${esc(x.title)}</b><div class="task-meta"><span class="tag">${esc(x.area)}</span><span>${esc(x.date)}</span><span>${x.minutes} min</span></div><div class="small-note">${esc(x.body)}</div></div><button class="mini" data-del-learn="${x.id}">删除</button></div>`).join('')||'<div class="empty">保存第一条学习记录吧。</div>'; $('#portfolioList').innerHTML=state.portfolio.map((x,i)=>`<div class="field"><label>${esc(x.title)}</label><textarea data-portfolio="${i}" placeholder="背景、目标、受众、策略、创意、执行与成果">${esc(x.body)}</textarea><button class="mini" data-del-portfolio="${i}">删除案例</button></div>`).join('')+'<button class="secondary" id="addPortfolio">＋ 新建案例</button>' }
+function renderStats(){const done=state.tasks.filter(t=>t.done).length, secs=state.tasks.reduce((a,t)=>a+(t.seconds||0),0), areas=['Marketing','English','Comedy'];$('#statsCards').innerHTML=`<div class="target"><b>Total Study</b><strong>${(secs/3600).toFixed(1)}h</strong></div>${areas.map(a=>`<div class="target"><b>${a}</b><strong>${(state.tasks.filter(t=>t.category===a).reduce((n,t)=>n+(t.seconds||0),0)/3600).toFixed(1)}h</strong></div>`).join('')}<div class="target"><b>完成率</b><strong>${state.tasks.length?Math.round(done/state.tasks.length*100):0}%</strong></div><div class="target"><b>学习记录</b><strong>${state.learning.length}</strong></div>`;let days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);return iso(d)});$('#statsChart').innerHTML=days.map(d=>{let min=state.tasks.filter(t=>t.date===d).reduce((n,t)=>n+(t.seconds||0),0)/60+state.learning.filter(x=>x.date===d).reduce((n,x)=>n+(+x.minutes||0),0);return `<div class="target"><b>${d.slice(5)}</b><strong>${Math.round(min)}m</strong></div>`}).join('')}
+function renderAll(){renderToday();renderTomorrow();renderWeek();renderCalendar();renderTimer();renderLearning();renderStats()}
+function switchPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+function openModal(task=null,date=todayISO){
+ editingId=task?.id||null;$('#modalTitle').textContent=task?'编辑任务':'添加任务';$('#deleteTask').style.display=task?'block':'none';
+ const f=$('#taskForm');f.reset();f.elements.date.value=task?.date||date;f.elements.title.value=task?.title||'';
+ f.elements.category.value=task?.category||'Marketing';f.elements.start.value=task?.start||'09:00';f.elements.end.value=task?.end||'10:30';
+ f.elements.duration.value=task?.duration??90;f.elements.priority.value=task?.priority||'普通';f.elements.status.value=task?.status||(task?.done?'Completed':'Not Started');f.elements.actual.value=task?.actual||Math.round((task?.seconds||0)/60);f.elements.kind.value=task?.kind||'学习';f.elements.note.value=task?.note||'';
+ $('#modalBg').classList.add('show');
+}
+function closeModal(){$('#modalBg').classList.remove('show');editingId=null}
+$('#cancelModal').onclick=closeModal;$('#modalBg').onclick=e=>{if(e.target.id==='modalBg')closeModal()};
+$('#taskForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),obj={id:editingId||uid(),date:f.get('date'),title:f.get('title').trim(),category:f.get('category'),start:f.get('start'),end:f.get('end'),duration:+f.get('duration')||0,priority:f.get('priority'),status:f.get('status'),actual:+f.get('actual')||0,kind:f.get('kind'),note:f.get('note'),done:false,seconds:0};
+ if(editingId){let old=state.tasks.find(t=>t.id===editingId);obj.done=old.done;obj.seconds=old.seconds;obj.actual=old.actual||0;state.tasks=state.tasks.map(t=>t.id===editingId?obj:t)}else state.tasks.push(obj);
+ selectedDate=obj.date;save();closeModal();renderAll();toast('计划已保存 ♡')};
+$('#deleteTask').onclick=()=>{if(!editingId)return;if(confirm('确定删除这项任务吗？')){state.tasks=state.tasks.filter(t=>t.id!==editingId);save();closeModal();renderAll();toast('任务已删除')}};
+$('#addToday').onclick=()=>openModal(null,todayISO);$('#addTomorrow').onclick=()=>openModal(null,planDate);$('#addWeek').onclick=()=>openModal(null,selectedDate);$('#addCalendar').onclick=()=>openModal(null,selectedDate);
+document.addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit]'),check=e.target.closest('[data-check]'),open=e.target.closest('[data-open-day]'),add=e.target.closest('[data-add-date]'),wd=e.target.closest('[data-week-day]'),cd=e.target.closest('[data-cal-day]');
+ if(edit){let t=state.tasks.find(t=>t.id===edit.dataset.edit);if(t)openModal(t)}
+ if(e.target.closest('[data-copy]')){let t=state.tasks.find(t=>t.id===e.target.closest('[data-copy]').dataset.copy);if(t){state.tasks.push({...t,id:uid(),date:addDays(t.date,1),title:t.title+'（副本）',done:false,status:'Not Started',seconds:0,actual:0});save();renderAll();toast('已复制到次日')}}
+ if(e.target.closest('[data-postpone]')){let t=state.tasks.find(t=>t.id===e.target.closest('[data-postpone]').dataset.postpone);if(t){t.date=addDays(t.date,1);save();renderAll();toast('任务已延期一天')}}
+ if(check){let t=state.tasks.find(t=>t.id===check.dataset.check);if(t){t.done=!t.done;t.status=t.done?'Completed':'Not Started';save();renderAll();toast(t.done?'完成一项任务！Keep going.':'已取消完成状态')}}
+ if(open){planDate=open.dataset.openDay;selectedDate=planDate;switchPage('tomorrowPage');renderAll()}
+ if(add)openModal(null,add.dataset.addDate);
+ if(wd){selectedDate=wd.dataset.weekDay;renderWeek()}
+ if(cd){selectedDate=cd.dataset.calDay;monthCursor=new Date(parse(selectedDate).getFullYear(),parse(selectedDate).getMonth(),1);renderCalendar()}
+});
+$('#prevMonth').onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderCalendar()};
+$('#nextMonth').onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderCalendar()};$('#calendarView').onchange=renderCalendar;
+$('#timerStart').onclick=()=>{if(!timerId){let t=tasksOn(todayISO).find(t=>!t.done);if(!t){toast('先在任务右侧点击编辑，或完成一项今日安排');return}timerId=t.id}if(!timerStart)timerStart=Date.now();if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(renderTimer,1000);renderTimer()};
+$('#timerPause').onclick=()=>{if(timerStart){timerElapsed+=Math.floor((Date.now()-timerStart)/1000);timerStart=null;clearInterval(timerInterval);timerInterval=null;renderTimer();toast('计时已暂停')}};
+$('#timerFinish').onclick=()=>{if(timerStart){timerElapsed+=Math.floor((Date.now()-timerStart)/1000);timerStart=null}if(timerId){let t=state.tasks.find(t=>t.id===timerId);if(t){t.seconds=(t.seconds||0)+timerElapsed;t.actual=Math.round((t.seconds||0)/60);t.done=true;t.status='Completed';save();toast('专注记录已保存，任务完成！')}}timerId=null;timerElapsed=0;if(timerInterval)clearInterval(timerInterval);timerInterval=null;renderAll()};
+$('#editOutputs').onclick=()=>{let labels=[['brand','品牌分析'],['creative','广告创意'],['imc','整合营销传播策划']];let html=labels.map(([k,l])=>`<label style="display:flex;gap:8px;align-items:center;padding:8px 0;font-size:12px"><input type="checkbox" data-output="${k}" ${state.outputs[k]?'checked':''}> ${l} 已完成</label>`).join('');let w=document.createElement('div');w.innerHTML=`<div style="position:fixed;inset:0;background:#21191a99;z-index:25;display:grid;place-items:center;padding:18px"><div style="background:#fff9f7;border-radius:18px;padding:18px;width:min(100%,400px)"><b>Marketing Portfolio 进度</b>${html}<button id="saveOutputs" class="primary wide" style="margin-top:12px">保存</button></div></div>`;document.body.append(w);w.querySelector('#saveOutputs').onclick=()=>{w.querySelectorAll('[data-output]').forEach(c=>state.outputs[c.dataset.output]=c.checked);save();w.remove();renderToday();toast('作品集进度已更新')}};
+renderAll();save();
+$('#learnForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);state.learning.push({id:uid(),area:f.get('area'),title:f.get('title'),date:f.get('date'),minutes:+f.get('minutes')||0,body:f.get('body')});save();e.target.reset();renderAll();toast('学习记录已保存')};
+document.addEventListener('click',e=>{if(e.target.id==='addPortfolio'){let title=prompt('案例名称');if(title?.trim()){state.portfolio.push({title:title.trim(),body:''});save();renderLearning()}}let dp=e.target.closest('[data-del-portfolio]');if(dp){state.portfolio.splice(+dp.dataset.delPortfolio,1);save();renderLearning()}let d=e.target.closest('[data-del-learn]');if(d){state.learning=state.learning.filter(x=>x.id!==d.dataset.delLearn);save();renderAll()} });
+document.addEventListener('change',e=>{let p=e.target.closest('[data-portfolio]');if(p){state.portfolio[+p.dataset.portfolio].body=p.value;save()}});
+$('#backupExport').onclick=()=>download('kabutack-backup.json',JSON.stringify(state,null,2),'application/json');$('#csvExport').onclick=()=>download('kabutack-learning.csv','date,category,title,minutes,notes\n'+state.learning.map(x=>[x.date,x.area,x.title,x.minutes,x.body].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('#backupImport').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.tasks))throw Error();state=v;state.learning ||= [];state.portfolio ||= [];save();renderAll();toast('备份已恢复')}catch(_){toast('备份文件格式无效')}};r.readAsText(f)};
+$('#clearData').onclick=()=>{if(confirm('确定清空所有本地任务和学习记录吗？此操作不可撤销。')){localStorage.removeItem('kabutack-v1');location.reload()}};
+$('#learnForm [name=date]').value=todayISO;
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<script>
+// Round two: backward compatible extension over kabutack-v1.
+const moduleTopics={Marketing:['Brand Communication','Creative & Campaign Planning','Digital Marketing & Analytics'],English:['Listening','Speaking','Vocabulary','Workplace English','Interview Practice'],Comedy:['Comedy Types','Classic Comedy','Comedians','Movies & TV Shows','Comedy Writing','Joke Structure','Personal Observations']};
+state.learning=Array.isArray(state.learning)?state.learning:[];state.learning.forEach(x=>{x.topic ||= 'General';x.status ||= 'Completed';x.progress ??=100});
+state.portfolio=Array.isArray(state.portfolio)?state.portfolio:[];state.portfolio=state.portfolio.map(x=>{if(typeof x.fields==='object')return x;let fields={};if(x.body)fields['Project Background']=x.body;return {...x,fields}});
+state.timer ||= {taskId:null,elapsed:0};state.timer.elapsed=Number(state.timer.elapsed)||0;
+const writeState=save;save=function(){try{localStorage.setItem('kabutack-v1',JSON.stringify(state))}catch(e){toast('保存失败：本机存储空间不可用')}};
+function currentTimer(){return state.timer||{taskId:null,elapsed:0,runningSince:null}}
+function elapsedTimer(){const t=currentTimer();return Math.max(0,(+t.elapsed||0)+(t.runningSince?Math.floor((Date.now()-t.runningSince)/1000):0))}
+function moduleRecords(area){return state.learning.filter(x=>x.area===area)}
+function renderLearning(){
+ const modules={Marketing:'moduleMarketing',English:'moduleEnglish',Comedy:'moduleComedy'};
+ Object.entries(modules).forEach(([area,id])=>{const records=moduleRecords(area);const minutes=records.reduce((n,x)=>n+(+x.minutes||0),0);$( '#'+id).innerHTML=`<p class="small-note">${moduleTopics[area].join(' · ')}</p><div class="metric-row"><span>${records.length} 条记录 · ${minutes} 分钟</span><b>${records.filter(x=>x.status==='Completed').length} 已完成</b></div><div class="progress-line"><i style="width:${records.length?Math.min(100,records.filter(x=>x.status==='Completed').length/records.length*100):0}%"></i></div>`});
+ const area=$('#learnForm [name=area]').value,sel=$('#learnTopic'),old=sel.value;sel.innerHTML=moduleTopics[area].map(x=>`<option>${esc(x)}</option>`).join('');if(moduleTopics[area].includes(old))sel.value=old;
+ $('#learningList').innerHTML=state.learning.slice().reverse().map(x=>`<div class="task"><div>♡</div><div><b>${esc(x.title)}</b><div class="task-meta"><span class="tag">${esc(x.area)} · ${esc(x.topic||'')}</span><span>${esc(x.date)}</span><span>${x.minutes||0} min</span><span>${esc(x.status||'Completed')}</span></div><div class="small-note">${esc(x.body||'')}</div></div><button class="mini" data-del-learn="${esc(x.id)}">删除</button></div>`).join('')||'<div class="empty">保存第一条学习记录吧。</div>';
+ $('#portfolioList').innerHTML=state.portfolio.map((x,i)=>`<div class="card"><div class="card-head"><input class="field" data-case-title="${i}" value="${esc(x.title||'新案例')}"><button class="mini" data-del-portfolio="${i}">删除案例</button></div>${['Project Background','Objectives','Target Audience','Communication Strategy','Creative Concept','Execution','Results & Reflection'].map(k=>`<div class="field"><label>${k}</label><textarea data-case-field="${i}" data-field="${k}">${esc(x.fields?.[k]||'')}</textarea></div>`).join('')}</div>`).join('')+'<button class="secondary" id="addPortfolio">＋ 新建案例</button>';
+}
+function recordMinutes(date,area){let tasks=state.tasks.filter(t=>t.date===date&&t.category===area).reduce((n,t)=>n+(+t.seconds||0),0)/60;let logs=state.learning.filter(x=>x.date===date&&x.area===area).reduce((n,x)=>n+(+x.minutes||0),0);return tasks+logs}
+function renderStats(){const areas=['Marketing','English','Comedy'],allMins=state.tasks.reduce((n,t)=>n+(+t.seconds||0),0)/60+state.learning.reduce((n,x)=>n+(+x.minutes||0),0),done=state.tasks.filter(t=>t.done||t.status==='Completed').length;
+ $('#statsCards').innerHTML=`<div class="target"><b>Total Study</b><strong>${(allMins/60).toFixed(1)}h</strong></div>${areas.map(a=>`<div class="target"><b>${a}</b><strong>${(state.tasks.filter(t=>t.category===a).reduce((n,t)=>n+(+t.seconds||0),0)/3600+state.learning.filter(x=>x.area===a).reduce((n,x)=>n+(+x.minutes||0),0)/60).toFixed(1)}h</strong></div>`).join('')}<div class="target"><b>完成率</b><strong>${state.tasks.length?Math.round(done/state.tasks.length*100):0}%</strong></div><div class="target"><b>学习记录</b><strong>${state.learning.length}</strong></div>`;
+ let days=Array.from({length:14},(_,i)=>{let d=new Date();d.setDate(d.getDate()-13+i);return iso(d)});$('#dailyTrend').innerHTML=days.map(d=>`<div class="target"><b>${d.slice(5)}</b><strong>${Math.round(areas.reduce((n,a)=>n+recordMinutes(d,a),0))}m</strong></div>`).join('');
+ let weeks=Array.from({length:8},(_,i)=>{let end=new Date();end.setDate(end.getDate()-((end.getDay()+6)%7)-7*(7-i));let start=new Date(end);start.setDate(end.getDate()-6);let sum=0;for(let j=0;j<7;j++){let q=new Date(start);q.setDate(start.getDate()+j);sum+=areas.reduce((n,a)=>n+recordMinutes(iso(q),a),0)}return {label:`${iso(start).slice(5)}–${iso(end).slice(5)}`,sum}});$('#weeklyTrend').innerHTML=weeks.map(w=>`<div class="target"><b>${w.label}</b><strong>${(w.sum/60).toFixed(1)}h</strong></div>`).join('');
+ $('#subjectDistribution').innerHTML=areas.map(a=>{let m=state.tasks.filter(t=>t.category===a).reduce((n,t)=>n+(+t.seconds||0),0)/60+state.learning.filter(x=>x.area===a).reduce((n,x)=>n+(+x.minutes||0),0);return `<div class="target"><b>${a}</b><strong>${Math.round(m)}m</strong><small>${allMins?Math.round(m/allMins*100):0}%</small></div>`}).join('');
+ $('#weeklyGoals').innerHTML=areas.map(a=>{let week=weeks[7].sum;let doneM=state.tasks.filter(t=>t.category===a&&t.done).reduce((n,t)=>n+(+t.duration||0),0)+state.learning.filter(x=>x.area===a&&x.status==='Completed').reduce((n,x)=>n+(+x.minutes||0),0);return `<div class="target"><b>${a} · 本周</b><strong>${doneM}m</strong><small>根据本周完成任务和完成状态学习记录计算</small></div>`}).join('');
+ $('#statsChart').innerHTML=days.slice(-7).map(d=>`<div class="target"><b>${d.slice(5)}</b><strong>${Math.round(areas.reduce((n,a)=>n+recordMinutes(d,a),0))}m</strong></div>`).join('');}
+function renderTimer(){const total=elapsedTimer(),h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;$('#clock').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');let t=state.tasks.find(x=>x.id===currentTimer().taskId);$('#timerLabel').textContent=t?(currentTimer().runningSince?'正在专注：':'已暂停：')+t.title:'先选择今日任务，再开始计时。'}
+$('#learnForm [name=area]').addEventListener('change',renderLearning);
+$('#learnForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);state.learning.push({id:uid(),area:f.get('area'),topic:f.get('topic'),title:f.get('title').trim(),date:f.get('date'),minutes:+f.get('minutes')||0,body:f.get('body'),status:'Completed',progress:100});save();e.target.reset();$('#learnForm [name=date]').value=todayISO;renderAll();toast('学习记录已保存')};
+$('#timerStart').onclick=()=>{let t=state.tasks.find(x=>x.id===currentTimer().taskId)||tasksOn(todayISO).find(x=>!x.done);if(!t){toast('请先创建一项未完成的今日任务');return}timerId=t.id;state.timer={taskId:t.id,elapsed:currentTimer().elapsed||0,runningSince:Date.now()};save();if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(renderTimer,1000);renderTimer()};
+$('#timerPause').onclick=()=>{let tm=currentTimer();if(tm.runningSince){state.timer={taskId:tm.taskId,elapsed:elapsedTimer(),runningSince:null};save();clearInterval(timerInterval);timerInterval=null;renderTimer();toast('计时已暂停')}};
+$('#timerFinish').onclick=()=>{let tm=currentTimer(),secs=elapsedTimer(),t=state.tasks.find(x=>x.id===tm.taskId);if(t&&secs>0){t.seconds=(+t.seconds||0)+secs;t.actual=Math.round(t.seconds/60);save();toast('实际专注时间已保存')}else if(!secs)toast('没有计时时长可保存');state.timer={taskId:null,elapsed:0,runningSince:null};timerId=null;clearInterval(timerInterval);timerInterval=null;save();renderAll()};
+// Recover an in-progress timer across reloads without losing elapsed time.
+if(currentTimer().runningSince){timerInterval=setInterval(renderTimer,1000)}
+document.addEventListener('click',e=>{if(e.target.id==='addPortfolio'){state.portfolio.push({title:'New Case',fields:{}});save();renderLearning()}let del=e.target.closest('[data-del-portfolio]');if(del){state.portfolio.splice(+del.dataset.delPortfolio,1);save();renderLearning()}let ld=e.target.closest('[data-del-learn]');if(ld){state.learning=state.learning.filter(x=>x.id!==ld.dataset.delLearn);save();renderAll()}});
+document.addEventListener('input',e=>{let title=e.target.closest('[data-case-title]'),field=e.target.closest('[data-case-field]');if(title){state.portfolio[+title.dataset.caseTitle].title=title.value;save()}if(field){let x=state.portfolio[+field.dataset.caseField];x.fields ||= {};x.fields[field.dataset.field]=field.value;save()}});
+renderAll();save();
+</script>
+</body></html>
+/* Responsive six destination navigation and task action wrapping */
+.nav{grid-template-columns:repeat(6,1fr);max-width:760px}.nav button{font-size:9px;min-width:0}.nav button span{font-size:17px}
+.task-actions{flex-wrap:wrap;justify-content:flex-end}.calendar-top select{min-width:88px}
+.hero-photo,.pet-thumb{object-fit:cover;object-position:center 43%}
+@media(max-width:420px){.nav{padding-left:3px;padding-right:3px}.nav button{font-size:8px;padding:3px 0}.nav button span{font-size:15px}.task{grid-template-columns:24px minmax(0,1fr)}.task-actions{grid-column:2;justify-content:flex-start}.calendar-top{flex-wrap:wrap}}
+</style>

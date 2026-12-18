@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "PROJECT KABUTACK · MY FUTURE LIFE LAB",
+  "short_name": "KABUTACK",
+  "description": "粉色私人学习空间：规划任务、记录学习、专注计时并追踪成长。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9f7",
+  "theme_color": "#f6c6d2",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
